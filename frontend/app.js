@@ -268,6 +268,25 @@ function setupEventListeners() {
         document.getElementById('auth-error').classList.add('hidden');
     });
 
+    // Autofill saved/demo credentials on click or focus of the email field
+    const loginEmailInput = document.getElementById('login-email');
+    if (loginEmailInput) {
+        const autofillHandler = () => {
+            if (!loginEmailInput.value) {
+                const savedEmail = localStorage.getItem('saved_email') || 'testuser@gmail.com';
+                const savedPassword = localStorage.getItem('saved_password') || 'password123';
+                loginEmailInput.value = savedEmail;
+                const loginPasswordInput = document.getElementById('login-password');
+                if (loginPasswordInput) {
+                    loginPasswordInput.value = savedPassword;
+                }
+                showToast("Autofilled saved credentials!", "info");
+            }
+        };
+        loginEmailInput.addEventListener('click', autofillHandler);
+        loginEmailInput.addEventListener('focus', autofillHandler);
+    }
+
     // 2. Login Submit
     document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -287,6 +306,9 @@ function setupEventListeners() {
                 currentUser = data.user;
                 localStorage.setItem('aurafit_token', token);
                 localStorage.setItem('aurafit_user', JSON.stringify(currentUser));
+                // Save credentials for subsequent autofill
+                localStorage.setItem('saved_email', email);
+                localStorage.setItem('saved_password', password);
                 showApp();
                 showToast("Welcome back!", "success");
             } else {
@@ -342,6 +364,9 @@ function setupEventListeners() {
                         currentUser = loginData.user;
                         localStorage.setItem('aurafit_token', token);
                         localStorage.setItem('aurafit_user', JSON.stringify(currentUser));
+                        // Save credentials for subsequent autofill
+                        localStorage.setItem('saved_email', email);
+                        localStorage.setItem('saved_password', password);
                         showApp();
                         showToast("Welcome to AuraFit!", "success");
                         resetRegisterWizard();
