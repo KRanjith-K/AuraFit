@@ -272,7 +272,7 @@ function setupEventListeners() {
     const loginEmailInput = document.getElementById('login-email');
     if (loginEmailInput) {
         const autofillHandler = () => {
-            if (!loginEmailInput.value) {
+            if (!loginEmailInput.value || !loginEmailInput.value.includes('@')) {
                 const savedEmail = localStorage.getItem('saved_email') || 'testuser@gmail.com';
                 const savedPassword = localStorage.getItem('saved_password') || 'password123';
                 loginEmailInput.value = savedEmail;
