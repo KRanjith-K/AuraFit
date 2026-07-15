@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFit - Smart Fitness & Health Companion</title>
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= HOME LANDING PAGE ================= -->
+    <div id="home-container" class="home-wrapper">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="home-header">
+            <div class="home-brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>Aura<span>Fit</span></h2>
+            </div>
+            <nav class="home-nav">
+                <ul>
+                    <li><a href="#features-section">Features</a></li>
+                    <li><a href="#about-section">About</a></li>
+                </ul>
+            </nav>
+            <div class="home-nav-actions">
+                <button class="btn btn-outline" id="nav-login-btn">Sign In</button>
+                <button class="btn btn-primary" id="nav-register-btn">Get Started</button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="home-hero">
+            <div class="hero-content">
+                <span class="hero-tagline"><i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered Fitness Ecosystem</span>
+                <h1>Elevate Your Health <br>with Aura<span>Fit</span></h1>
+                <p>Track workouts, log meals, analyze sleep, calculate BMI, and receive data-driven recommendations from your virtual AI Coach—all in one premium dashboard.</p>
+                <div class="hero-ctas">
+                    <button class="btn btn-primary btn-lg" id="hero-get-started-btn">Start Your Journey <i class="fa-solid fa-arrow-right"></i></button>
+                    <a href="#features-section" class="btn btn-outline btn-lg">Explore Features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-dashboard-preview glass-card">
+                    <div class="preview-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <span class="title">AuraFit Live Metrics</span>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-metric">
+                            <span class="lbl">Steps Target</span>
+                            <span class="val">8,432 / 10,000 steps</span>
+                            <div class="bar-outer"><div class="bar-inner" style="width: 84.3%;"></div></div>
+                        </div>
+                        <div class="preview-metric">
+                            <span class="lbl">Daily Hydration</span>
+                            <span class="val">1,750 ml / 3,000 ml</span>
+                            <div class="bar-outer"><div class="bar-inner" style="width: 58.3%;"></div></div>
+                        </div>
+                        <div class="preview-metric">
+                            <span class="lbl">AI Custom Plan</span>
+                            <span class="val">High Protein Hypertrophy (Muscle Gain)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section id="features-section" class="home-features">
+            <h2 class="section-title">Comprehensive Health Ecosystem</h2>
+            <p class="section-subtitle">Everything you need to reach your personal fitness targets</p>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Progress Dashboard</h3>
+                    <p>Visualize weight fluctuations, steps, BMI variations, and daily calories metrics over time with interactive charts.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h3>Workout Planner</h3>
+                    <p>Select predefined exercises or log custom routines, and leverage our interactive muscle visualizer to filter workouts.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>AI Coach Recommendations</h3>
+                    <p>Get personalized daily calorie targets, BMR calculations, macronutrient splits, and custom meal planning.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="icon"><i class="fa-solid fa-glass-water"></i></div>
+                    <h3>Hydration & Sleep</h3>
+                    <p>Track your daily water intake with an interactive animation and log your sleep duration to optimize recovery.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about-section" class="home-about">
+            <div class="about-card glass-card">
+                <h2>Why Choose AuraFit?</h2>
+                <p>AuraFit is a next-generation smart fitness companion designed to bridge the gap between daily metrics and actionable insights. By incorporating intelligent metrics calculations like TDEE and BMI, it provides users with custom-tailored recommendations suited to their personal fitness targets.</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="home-footer-section">
+            <p>&copy; 2026 AuraFit Ecosystem. Crafted for visual excellence and premium health tracking.</p>
+        </footer>
+    </div>
+
+    <!-- ================= AUTH CONTAINER ================= -->
+    <div id="auth-container" class="auth-wrapper modal-overlay hidden">
+        <div class="auth-card">
+            <!-- Close Button for Modal -->
+            <button class="close-auth-btn" id="close-auth-btn">&times;</button>
+            <div class="auth-brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>Aura<span>Fit</span></h2>
+                <p>Your AI-Powered Health & Fitness Ecosystem</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <h3>Welcome Back</h3>
+                <p class="form-subtitle">Enter your credentials to access your fitness hub</p>
+                <div class="form-group">
+                    <label for="login-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                <p class="auth-toggle">New to AuraFit? <a href="#" id="to-register">Create an account</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <h3>Start Your Journey</h3>
+                <p class="form-subtitle">Create a free account and take control of your health</p>
+                
+                <!-- Registration Step Indicators -->
+                <div class="signup-steps-indicator">
+                    <span class="step-dot active" id="step-dot-1"></span>
+                    <span class="step-dot" id="step-dot-2"></span>
+                </div>
+
+                <!-- STEP 1: Body Parameters -->
+                <div class="signup-step active" id="signup-step-1">
+                    <p class="step-title">Step 1 of 2: Body Parameters</p>
+                    <div class="form-group">
+                        <label for="reg-age"><i class="fa-solid fa-cake-candles"></i> Age (years)</label>
+                        <input type="number" id="reg-age" placeholder="e.g. 25" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-weight"><i class="fa-solid fa-weight-scale"></i> Weight (kg)</label>
+                        <input type="number" id="reg-weight" placeholder="e.g. 70.0" step="0.1" min="20" max="300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-height"><i class="fa-solid fa-ruler-vertical"></i> Height (cm)</label>
+                        <input type="number" id="reg-height" placeholder="e.g. 170.0" step="0.1" min="80" max="250" required>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-block" id="reg-next-btn">Continue <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- STEP 2: Credentials -->
+                <div class="signup-step hidden" id="signup-step-2">
+                    <p class="step-title">Step 2 of 2: Credentials</p>
+                    <div class="form-group">
+                        <label for="reg-username"><i class="fa-solid fa-user"></i> Username</label>
+                        <input type="text" id="reg-username" placeholder="fitness_warrior" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address (Gmail)</label>
+                        <input type="email" id="reg-email" placeholder="name@gmail.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="reg-password" placeholder="Min. 8 characters" required autocomplete="new-password">
+                    </div>
+                    
+                    <div class="signup-step-actions">
+                        <button type="button" class="btn btn-outline" id="reg-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button type="submit" class="btn btn-primary" id="reg-submit-btn">Create Account</button>
+                    </div>
+                </div>
+
+                <p class="auth-toggle">Already have an account? <a href="#" id="to-login">Sign In</a></p>
+            </form>
+            <div id="auth-error" class="error-msg hidden"></div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div id="main-container" class="app-layout hidden">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>Aura<span>Fit</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <a href="#"><i class="fa-solid fa-chart-simple"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="workouts">
+                        <a href="#"><i class="fa-solid fa-dumbbell"></i> <span>Workouts</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="ai-coach">
+                        <a href="#"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Coach</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="meals">
+                        <a href="#"><i class="fa-solid fa-utensils"></i> <span>Meals & Diet</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="habits">
+                        <a href="#"><i class="fa-solid fa-circle-check"></i> <span>Habit Tracker</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="profile">
+                        <a href="#"><i class="fa-solid fa-user-gear"></i> <span>Profile</span></a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-danger-outline btn-block" id="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- TOP BAR AND MAIN CONTENT PANEL -->
+        <div class="content-wrapper">
+            
+            <!-- HEADER -->
+            <header class="app-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="greeting-text">Welcome back, User!</p>
+                </div>
+                <div class="header-right">
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="icon-btn theme-switch">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <!-- Profile Widget -->
+                    <div class="profile-widget" id="header-profile-trigger">
+                        <div class="avatar-circle" id="user-avatar-initial">U</div>
+                        <span id="user-display-name">Username</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN WORKSPACE -->
+            <main class="main-content">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard" class="tab-panel active">
+                    <!-- Circular Steps Metric & Quick Summaries -->
+                    <div class="dashboard-hero">
+                        <div class="steps-progress-card glass-card">
+                            <div class="steps-progress-circle">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring__circle-bg" stroke="var(--bg-hover)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                    <circle class="progress-ring__circle" id="steps-ring" stroke="var(--primary)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                </svg>
+                                <div class="steps-center-text">
+                                    <span id="dash-steps-number" class="steps-count">0</span>
+                                    <span class="steps-label">Steps Today</span>
+                                    <span class="steps-target">Goal: 10,000</span>
+                                </div>
+                            </div>
+                            <div class="steps-quick-add">
+                                <h4>Add Steps</h4>
+                                <div class="button-group">
+                                    <button class="btn btn-sm btn-outline quick-steps-btn" data-steps="1000">+1k</button>
+                                    <button class="btn btn-sm btn-outline quick-steps-btn" data-steps="5000">+5k</button>
+                                    <button class="btn btn-sm btn-outline" id="custom-steps-trigger" title="Custom Steps"><i class="fa-solid fa-plus"></i></button>
+                                    <button class="btn btn-sm btn-outline" id="reset-steps-btn" title="Reset Steps" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.2);"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-stats-grid">
+                            <!-- Calories Card -->
+                            <div class="stat-card glass-card accent-green">
+                                <div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                                <div class="stat-details">
+                                    <h3>Calories Burned</h3>
+                                    <p class="stat-val"><span id="dash-cals">0</span> <span class="unit">kcal</span></p>
+                                    <button class="btn btn-xs btn-outline" id="add-cal-burned-trigger">+ Log Burn</button>
+                                </div>
+                            </div>
+                            <!-- Heart Rate Card -->
+                            <div class="stat-card glass-card accent-red">
+                                <div class="stat-icon pulse-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <div class="stat-details">
+                                    <h3>Heart Rate</h3>
+                                    <p class="stat-val"><span id="dash-heart">72</span> <span class="unit">bpm</span></p>
+                                    <button class="btn btn-xs btn-outline" id="update-heart-trigger">Log Heart Rate</button>
+                                </div>
+                            </div>
+                            <!-- Sleep Hours Card -->
+                            <div class="stat-card glass-card accent-purple">
+                                <div class="stat-icon"><i class="fa-solid fa-moon"></i></div>
+                                <div class="stat-details">
+                                    <h3>Sleep Duration</h3>
+                                    <p class="stat-val"><span id="dash-sleep">0</span> <span class="unit">hrs</span></p>
+                                    <button class="btn btn-xs btn-outline" id="update-sleep-trigger">Log Sleep</button>
+                                </div>
+                            </div>
+                            <!-- Weight & BMI Card -->
+                            <div class="stat-card glass-card accent-cyan">
+                                <div class="stat-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                                <div class="stat-details">
+                                    <h3>Weight & BMI</h3>
+                                    <p class="stat-val"><span id="dash-weight">--</span> <span class="unit">kg</span> | <span id="dash-bmi">--</span> <span class="unit">BMI</span></p>
+                                    <span id="dash-bmi-badge" class="badge badge-normal">Healthy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Water Hydration Card (Large Interactive) & Today's Habit Snapshot -->
+                    <div class="dashboard-grid">
+                        <div class="water-tracker-card glass-card">
+                            <div class="card-header-action">
+                                <h3>Hydration Status</h3>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="water-metric"><span id="dash-water">0</span> / 3000 ml</span>
+                                    <button class="btn btn-xs btn-outline" id="reset-water-btn" title="Reset Hydration" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.2); padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="fa-solid fa-rotate-left"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Interactive Cup Animation -->
+                            <div class="water-interactive-container">
+                                <div class="glass-cup">
+                                    <div class="water-level" id="water-fill" style="height: 0%;"></div>
+                                </div>
+                                <div class="water-cups-grid">
+                                    <button class="water-cup-btn" data-water="100">
+                                        <i class="fa-solid fa-glass-water"></i>
+                                        <span>+100ml</span>
+                                    </button>
+                                    <button class="water-cup-btn" data-water="250">
+                                        <i class="fa-solid fa-glass-water"></i>
+                                        <span>+250ml</span>
+                                    </button>
+                                    <button class="water-cup-btn" data-water="500">
+                                        <i class="fa-solid fa-glass-water"></i>
+                                        <strong>+500ml</strong>
+                                    </button>
+                                    <button class="water-cup-btn" data-water="1000">
+                                        <i class="fa-solid fa-bottle-water"></i>
+                                        <strong>+1L Bottle</strong>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="water-reminder-tip"><i class="fa-solid fa-circle-info"></i> Drink a glass of water every 2 hours to maintain Peak Energy!</p>
+                        </div>
+                        
+                        <!-- Habit Snapshot -->
+                        <div class="habit-snapshot-card glass-card">
+                            <div class="card-header-action">
+                                <h3>Daily Habits</h3>
+                                <a href="#" class="view-all-link" id="dash-to-habits">Manage Tracker</a>
+                            </div>
+                            <div class="habit-progress-bar">
+                                <div class="habit-bar-outer">
+                                    <div class="habit-bar-inner" id="dash-habit-progress" style="width: 0%;"></div>
+                                </div>
+                                <span id="dash-habit-pct">0% Completed</span>
+                            </div>
+                            <div class="habit-snapshot-list" id="dash-habits-list">
+                                <!-- Dynamically generated short checklist of habits -->
+                                <div class="habit-snapshot-item empty">Loading habits...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. WORKOUT PLANNER VIEW -->
+                <section id="workouts" class="tab-panel">
+                    <div class="section-intro">
+                        <h2>Personalized Training Hub</h2>
+                        <p>Log custom workouts or execute recommended routines based on your fitness goals.</p>
+                    </div>
+
+                    <div class="workout-dashboard-grid">
+                        <!-- Left Panel: Exercise Planner -->
+                        <div class="workout-log-section glass-card">
+                            <div class="card-title-flex">
+                                <h3>Today's Training Exercises</h3>
+                                <button class="btn btn-primary btn-sm" id="log-custom-workout-btn">
+                                    <i class="fa-solid fa-plus"></i> Add Workout
+                                </button>
+                            </div>
+                            <div class="workout-list" id="today-workout-list">
+                                <!-- Populate dynamic exercises logged/active -->
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-dumbbell"></i>
+                                    <p>No workouts recorded for today yet.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Target Muscle Visualizer (Human View) -->
+                        <div class="workout-visualizer-section glass-card">
+                            <h3>Muscle Group Filter</h3>
+                            <p class="helper-text">Click a muscle group to view targeting exercises:</p>
+                            
+                            <div class="visualizer-container">
+                                <!-- FRONT VIEW -->
+                                <div class="anatomy-view front-view">
+                                    <span class="view-label">FRONT</span>
+                                    <svg viewBox="0 0 200 320" class="anatomy-svg">
+                                        <!-- Head/FullBody -->
+                                        <circle cx="100" cy="30" r="16" class="muscle-group" data-muscle="Full Body" />
+                                        <rect x="96" y="46" width="8" height="12" class="muscle-group" data-muscle="Full Body" />
+                                        
+                                        <!-- Shoulders/Arms -->
+                                        <circle cx="70" cy="70" r="10" class="muscle-group" data-muscle="Arms" />
+                                        <circle cx="130" cy="70" r="10" class="muscle-group" data-muscle="Arms" />
+                                        
+                                        <!-- Chest -->
+                                        <path d="M 78,58 L 122,58 L 120,95 L 80,95 Z" class="muscle-group" data-muscle="Chest" />
+                                        
+                                        <!-- Abs / Core -->
+                                        <path d="M 82,98 L 118,98 L 114,145 L 86,145 Z" class="muscle-group" data-muscle="Core" />
+                                        
+                                        <!-- Arms -->
+                                        <path d="M 68,82 L 56,130 L 48,160" stroke-width="12" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Arms" />
+                                        <path d="M 132,82 L 144,130 L 152,160" stroke-width="12" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Arms" />
+                                        
+                                        <!-- Legs -->
+                                        <path d="M 85,152 L 78,210 L 72,280" stroke-width="16" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Legs" />
+                                        <path d="M 115,152 L 122,210 L 128,280" stroke-width="16" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Legs" />
+                                    </svg>
+                                </div>
+
+                                <!-- BACK VIEW -->
+                                <div class="anatomy-view back-view">
+                                    <span class="view-label">BACK</span>
+                                    <svg viewBox="0 0 200 320" class="anatomy-svg">
+                                        <!-- Head/FullBody -->
+                                        <circle cx="100" cy="30" r="16" class="muscle-group" data-muscle="Full Body" />
+                                        <rect x="96" y="46" width="8" height="12" class="muscle-group" data-muscle="Full Body" />
+                                        
+                                        <!-- Shoulders/Arms -->
+                                        <circle cx="70" cy="70" r="10" class="muscle-group" data-muscle="Arms" />
+                                        <circle cx="130" cy="70" r="10" class="muscle-group" data-muscle="Arms" />
+                                        
+                                        <!-- Back -->
+                                        <path d="M 76,58 L 124,58 L 120,135 L 80,135 Z" class="muscle-group" data-muscle="Back" />
+                                        
+                                        <!-- Glutes/Legs -->
+                                        <path d="M 80,138 L 120,138 L 115,165 L 85,165 Z" class="muscle-group" data-muscle="Legs" />
+                                        
+                                        <!-- Arms -->
+                                        <path d="M 68,82 L 56,130 L 48,160" stroke-width="12" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Arms" />
+                                        <path d="M 132,82 L 144,130 L 152,160" stroke-width="12" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Arms" />
+                                        
+                                        <!-- Legs -->
+                                        <path d="M 85,168 L 78,220 L 72,280" stroke-width="16" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Legs" />
+                                        <path d="M 115,168 L 122,220 L 128,280" stroke-width="16" stroke-linecap="round" fill="none" class="muscle-group" data-muscle="Legs" />
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="visualizer-actions">
+                                <button class="btn btn-xs btn-outline" id="clear-muscle-filter">
+                                    Reset Filter: <span id="current-muscle-filter" style="color:var(--primary); font-weight:600;">All Groups</span> <i class="fa-solid fa-xmark" style="margin-left:4px;"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Difficulty Planner -->
+                        <div class="workout-recs-section glass-card">
+                            <h3>Predefined Exercises</h3>
+                            <p class="helper-text">Select a difficulty class to preview workout patterns:</p>
+                            
+                            <div class="difficulty-selectors">
+                                <button class="btn diff-btn active" data-level="beginner">Beginner</button>
+                                <button class="btn diff-btn" data-level="intermediate">Intermediate</button>
+                                <button class="btn diff-btn" data-level="advanced">Advanced</button>
+                            </div>
+
+                            <div class="predefined-exercise-list" id="predefined-exercises">
+                                <!-- Dynamic exercises based on difficulty selection -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. AI COACH VIEW -->
+                <section id="ai-coach" class="tab-panel">
+                    <div class="ai-hero glass-card">
+                        <div class="ai-hero-content">
+                            <h2><i class="fa-solid fa-wand-magic-sparkles"></i> AI Health & Fitness Recommendations</h2>
+                            <p>Get data-driven calculations for calories, macronutrients, personalized meals, and targeted exercise patterns generated by your virtual trainer.</p>
+                        </div>
+                        <div class="ai-status-pill">
+                            <i class="fa-solid fa-circle-check"></i> Connected
+                        </div>
+                    </div>
+
+                    <!-- Stats display & Calorie Targets -->
+                    <div class="ai-dashboard-grid">
+                        
+                        <!-- Macro split gauge -->
+                        <div class="ai-targets-card glass-card">
+                            <h3>Target Daily Energy Intake</h3>
+                            <div class="target-calorie-circle">
+                                <span class="cal-number" id="ai-target-calories">--</span>
+                                <span class="cal-label">Target kcal / Day</span>
+                            </div>
+                            <div class="bmr-tdee-split">
+                                <div>
+                                    <span class="val-label">BMR Rate</span>
+                                    <strong id="ai-bmr-val">-- kcal</strong>
+                                </div>
+                                <div class="separator-line"></div>
+                                <div>
+                                    <span class="val-label">TDEE Budget</span>
+                                    <strong id="ai-tdee-val">-- kcal</strong>
+                                </div>
+                            </div>
+                            
+                            <hr class="card-divider">
+                            
+                            <h3>Goal Macro Breakdown</h3>
+                            <div class="macros-breakdown-list">
+                                <div class="macro-item">
+                                    <div class="macro-label">Protein (<span id="ai-p-g">--</span>g)</div>
+                                    <div class="macro-bar-outer p-color"><div class="macro-bar-inner" id="ai-p-bar" style="width: 0%;"></div></div>
+                                </div>
+                                <div class="macro-item">
+                                    <div class="macro-label">Carbs (<span id="ai-c-g">--</span>g)</div>
+                                    <div class="macro-bar-outer c-color"><div class="macro-bar-inner" id="ai-c-bar" style="width: 0%;"></div></div>
+                                </div>
+                                <div class="macro-item">
+                                    <div class="macro-label">Fat (<span id="ai-f-g">--</span>g)</div>
+                                    <div class="macro-bar-outer f-color"><div class="macro-bar-inner" id="ai-f-bar" style="width: 0%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Suggested Diet & Workouts Tabs -->
+                        <div class="ai-plans-card glass-card">
+                            <div class="tab-options">
+                                <button class="ai-tab-btn active" data-subtab="ai-diet-tab">AI Meal Plan</button>
+                                <button class="ai-tab-btn" data-subtab="ai-workout-tab">AI Workout Split</button>
+                            </div>
+                            
+                            <div class="ai-subtab-panel active" id="ai-diet-tab">
+                                <div class="ai-plan-list" id="ai-meal-recommendations">
+                                    <!-- Dynamic meal cards generated -->
+                                    <p class="info-alert">Calculating customized nutrients. Please update your profile parameters to optimize recommendations.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-subtab-panel" id="ai-workout-tab">
+                                <div class="ai-plan-list" id="ai-workout-recommendations">
+                                    <!-- Dynamic workouts generated -->
+                                </div>
+                                <button class="btn btn-primary btn-block" id="import-ai-workouts-btn">
+                                    <i class="fa-solid fa-file-import"></i> Load AI Routine to My Calendar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 4. MEAL PLANNER VIEW -->
+                <section id="meals" class="tab-panel">
+                    <div class="section-intro">
+                        <h2>Dietary Log & Calorie Tracker</h2>
+                        <p>Track your daily food items, view nutritional charts, and check target calories.</p>
+                    </div>
+
+                    <div class="meal-planner-grid">
+                        <div class="meal-log-card glass-card">
+                            <div class="card-title-flex">
+                                <h3>Logged Meals Today</h3>
+                                <button class="btn btn-primary btn-sm" id="log-meal-btn">
+                                    <i class="fa-solid fa-plus"></i> Log Food
+                                </button>
+                            </div>
+
+                            <div class="meal-log-list" id="logged-meals-list">
+                                <!-- Dynamic meal list items here -->
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <p>No food logged for today.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Macros Chart or Totals -->
+                        <div class="meal-totals-card glass-card">
+                            <h3>Nutrient Summary</h3>
+                            <div class="totals-gauge-grid">
+                                <div class="total-gauge">
+                                    <span class="number" id="meal-total-cals">0</span>
+                                    <span class="label">Logged kcal</span>
+                                </div>
+                                <div class="total-gauge">
+                                    <span class="number" id="meal-left-cals">--</span>
+                                    <span class="label">kcal Remaining</span>
+                                </div>
+                            </div>
+
+                            <hr class="card-divider">
+                            
+                            <h3>Today's Macronutrient Totals</h3>
+                            <div class="macro-counter-bars">
+                                <div class="macro-bar-item">
+                                    <span class="lbl">Protein</span>
+                                    <span class="val" id="total-protein-val">0g</span>
+                                </div>
+                                <div class="macro-bar-item">
+                                    <span class="lbl">Carbs</span>
+                                    <span class="val" id="total-carbs-val">0g</span>
+                                </div>
+                                <div class="macro-bar-item">
+                                    <span class="lbl">Fat</span>
+                                    <span class="val" id="total-fat-val">0g</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. HABIT TRACKER VIEW -->
+                <section id="habits" class="tab-panel">
+                    <div class="section-intro">
+                        <h2>Daily Habit System</h2>
+                        <p>Build discipline with a persistent habit loop. Tick goals daily to improve consistency.</p>
+                    </div>
+
+                    <div class="habit-container glass-card">
+                        <div class="habit-header">
+                            <h3>Habit Checklist</h3>
+                            <div class="habit-stats-badge" id="habit-percentage-completion">0% Complete</div>
+                        </div>
+                        
+                        <div class="habit-list-full" id="habits-list-full">
+                            <!-- Toggle habits checklist will render here -->
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 7. PROFILE & SETTINGS VIEW -->
+                <section id="profile" class="tab-panel">
+                    <div class="profile-layout-grid">
+                        
+                        <!-- Account Details Card -->
+                        <div class="profile-card glass-card">
+                            <h3>Personal Dimensions</h3>
+                            <p class="card-subtitle">These values influence BMR, TDEE, and fitness suggestions</p>
+                            
+                            <form id="profile-edit-form">
+                                <div class="form-row-grid">
+                                    <div class="form-group">
+                                        <label for="prof-gender">Gender</label>
+                                        <select id="prof-gender">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-age">Age (years)</label>
+                                        <input type="number" id="prof-age" required min="1" max="120">
+                                    </div>
+                                </div>
+
+                                <div class="form-row-grid">
+                                    <div class="form-group">
+                                        <label for="prof-weight">Weight (kg)</label>
+                                        <input type="number" id="prof-weight" step="0.1" required min="20" max="300">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-height">Height (cm)</label>
+                                        <input type="number" id="prof-height" step="0.1" required min="80" max="250">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="prof-goal">Fitness Target Goal</label>
+                                    <select id="prof-goal">
+                                        <option value="Weight Loss">Weight Loss (Caloric Deficit)</option>
+                                        <option value="Weight Gain">Weight Gain (Caloric Surplus)</option>
+                                        <option value="Muscle Gain">Muscle Gain (High Protein Hypertrophy)</option>
+                                        <option value="Maintain Fitness">Maintain Fitness (Healthy Homeostasis)</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= MODALS & OVERLAYS ================= -->
+    
+    <!-- 1. POPUP: ADD CUSTOM STEPS -->
+    <div id="modal-steps" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Log Steps Manually</h3>
+                <button class="close-modal-btn" data-modal="modal-steps">&times;</button>
+            </div>
+            <form id="form-log-steps">
+                <div class="form-group">
+                    <label for="steps-value">Step Count</label>
+                    <input type="number" id="steps-value" placeholder="e.g. 3500" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log Steps</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. POPUP: UPDATE CALORIES BURNED -->
+    <div id="modal-cal-burned" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Log Calories Burned</h3>
+                <button class="close-modal-btn" data-modal="modal-cal-burned">&times;</button>
+            </div>
+            <form id="form-log-cal-burned">
+                <div class="form-group">
+                    <label for="cal-burned-value">Calories (kcal)</label>
+                    <input type="number" id="cal-burned-value" placeholder="e.g. 350" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log Burn</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. POPUP: UPDATE HEART RATE -->
+    <div id="modal-heart" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Update Heart Rate</h3>
+                <button class="close-modal-btn" data-modal="modal-heart">&times;</button>
+            </div>
+            <form id="form-log-heart">
+                <div class="form-group">
+                    <label for="heart-value">Pulse Rate (bpm)</label>
+                    <input type="number" id="heart-value" placeholder="e.g. 78" required min="30" max="220">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Update Heart Rate</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. POPUP: UPDATE SLEEP HOURS -->
+    <div id="modal-sleep" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Log Sleep Hours</h3>
+                <button class="close-modal-btn" data-modal="modal-sleep">&times;</button>
+            </div>
+            <form id="form-log-sleep">
+                <div class="form-group">
+                    <label for="sleep-value">Sleep Duration (hours)</label>
+                    <input type="number" id="sleep-value" step="0.1" placeholder="e.g. 7.5" required min="0" max="24">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log Sleep</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. POPUP: LOG MEAL FOOD ITEM -->
+    <div id="modal-meal" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Log Meal Item</h3>
+                <button class="close-modal-btn" data-modal="modal-meal">&times;</button>
+            </div>
+            <form id="form-log-meal">
+                <div class="form-group">
+                    <label for="meal-category">Meal Time</label>
+                    <select id="meal-category" required>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Dinner">Dinner</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="meal-food-name">Food Name</label>
+                    <input type="text" id="meal-food-name" placeholder="e.g. Oatmeal with fruit" required>
+                </div>
+                <div class="form-group">
+                    <label for="meal-calories">Calories (kcal)</label>
+                    <input type="number" id="meal-calories" placeholder="e.g. 350" required min="0">
+                </div>
+                <div class="form-row-grid">
+                    <div class="form-group">
+                        <label for="meal-protein">Protein (g)</label>
+                        <input type="number" id="meal-protein" placeholder="0" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-carbs">Carbs (g)</label>
+                        <input type="number" id="meal-carbs" placeholder="0" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-fat">Fat (g)</label>
+                        <input type="number" id="meal-fat" placeholder="0" min="0" step="0.1">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Log Meal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. POPUP: LOG CUSTOM WORKOUT -->
+    <div id="modal-workout" class="modal-overlay hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>Log Custom Workout</h3>
+                <button class="close-modal-btn" data-modal="modal-workout">&times;</button>
+            </div>
+            <form id="form-log-workout">
+                <div class="form-group">
+                    <label for="work-name">Exercise / Routine Name</label>
+                    <input type="text" id="work-name" placeholder="e.g. Treadmill Run" required>
+                </div>
+                <div class="form-group">
+                    <label for="work-category">Category</label>
+                    <select id="work-category" required>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Strength">Strength</option>
+                        <option value="Flexibility">Flexibility</option>
+                    </select>
+                </div>
+                <div class="form-row-grid">
+                    <div class="form-group">
+                        <label for="work-duration">Duration (minutes)</label>
+                        <input type="number" id="work-duration" placeholder="e.g. 30" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="work-cals">Calories Burned (kcal)</label>
+                        <input type="number" id="work-cals" placeholder="e.g. 250" required min="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Workout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ROOT ================= -->
+    <div id="toast-container" class="toast-area"></div>
+
+    <!-- Main JavaScript Module -->
+    <script src="app.js"></script>
+</body>
+</html>
